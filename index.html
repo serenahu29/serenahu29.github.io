@@ -293,13 +293,8 @@
       aspect-ratio: 3/4;
       background: var(--bg);
       border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      color: var(--text-light);
-      opacity: 0.4;
+      object-fit: cover;
+      width: 100%;
     }
 
     .about-text h3 {
@@ -566,9 +561,7 @@
   <section id="about">
     <div class="section-inner">
       <div class="about-grid">
-        <div class="about-image reveal">
-          Your photo here
-        </div>
+        <img class="about-image reveal" src="images/serena.jpg" alt="Serena Hu">
         <div class="about-text">
           <p class="section-label reveal">About</p>
           <h3 class="reveal">Designer who codes,<br>developer who designs.</h3>
