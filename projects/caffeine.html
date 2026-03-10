@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caffeine Tracker — Serena Hu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #FAF7F2;
+      --bg-subtle: #F3EDE4;
+      --text: #2A2A2A;
+      --text-light: #6B6560;
+      --accent: #C4705A;
+      --accent-hover: #A85A46;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Karla', 'Helvetica Neue', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 9999;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: rgba(250, 247, 242, 0.9);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      transition: color 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* CASE STUDY HERO */
+    .cs-hero {
+      padding: 10rem 3rem 4rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .cs-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 2.5rem;
+      transition: color 0.25s ease, gap 0.3s ease;
+    }
+    .cs-back:hover { color: var(--accent); gap: 0.6rem; }
+
+    .cs-hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .cs-meta {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .cs-meta-item {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cs-meta-item span {
+      display: block;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-top: 0.25rem;
+    }
+
+    .cs-intro {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: var(--text-light);
+      max-width: 680px;
+    }
+
+    /* HERO IMAGE */
+    .cs-hero-image {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 3rem;
+    }
+
+    .cs-hero-image .image-placeholder,
+    .cs-image .image-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: var(--text-light);
+      opacity: 0.4;
+    }
+
+    .cs-image .image-placeholder { aspect-ratio: 16/10; border-radius: 10px; font-size: 0.9rem; opacity: 0.5; }
+
+    /* CASE STUDY CONTENT */
+    .cs-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 3rem;
+    }
+
+    .cs-section h2 {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 1.25rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(42, 42, 42, 0.08);
+    }
+
+    .cs-section h3 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cs-section p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--text-light);
+      margin-bottom: 1.25rem;
+    }
+
+    .cs-section .highlight-box {
+      background: rgba(196, 112, 90, 0.06);
+      border-left: 3px solid var(--accent);
+      padding: 1.5rem 2rem;
+      border-radius: 0 8px 8px 0;
+      margin: 2rem 0;
+    }
+
+    .cs-section .highlight-box p {
+      color: var(--text);
+      margin-bottom: 0;
+      font-size: 1.05rem;
+    }
+
+    .cs-image { margin: 2.5rem 0; }
+
+    .cs-image figcaption {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 0.75rem;
+    }
+
+    .figma-embed {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .figma-embed iframe { display: block; }
+
+    /* PHONE SCREENSHOT GALLERY */
+    .phone-gallery {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin: 2.5rem 0;
+      flex-wrap: wrap;
+    }
+
+    .phone-gallery img {
+      height: 480px;
+      width: auto;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(42, 42, 42, 0.1);
+      border: 1px solid rgba(42, 42, 42, 0.06);
+    }
+
+    .phone-gallery.hero-gallery img {
+      height: 560px;
+    }
+
+    .phone-gallery figcaption {
+      width: 100%;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 0.75rem;
+    }
+
+    @media (max-width: 900px) {
+      .phone-gallery img { height: 360px; }
+      .phone-gallery.hero-gallery img { height: 400px; }
+    }
+
+    /* FEATURE CARDS */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin: 2rem 0;
+    }
+
+    .feature-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1.75rem;
+      border: 1px solid rgba(42, 42, 42, 0.06);
+    }
+
+    .feature-card .feature-num {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--accent);
+      opacity: 0.5;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card h4 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--text-light);
+      margin-bottom: 0;
+    }
+
+    /* TECH STACK */
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .tech-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(196, 112, 90, 0.08);
+      padding: 0.35rem 0.8rem;
+      border-radius: 50px;
+    }
+
+    /* NEXT PROJECT */
+    .cs-next {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 3rem;
+      text-align: center;
+      border-top: 1px solid rgba(42, 42, 42, 0.08);
+    }
+
+    .cs-next p {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .cs-next a {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      color: var(--accent);
+      transition: opacity 0.25s ease;
+    }
+    .cs-next a:hover { opacity: 0.7; }
+
+    footer {
+      padding: 2.5rem 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-light);
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 1.25rem 1.5rem; }
+      .cs-hero, .cs-section, .cs-next { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .cs-hero-image { padding: 0 1.5rem; }
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="../index.html" class="nav-logo">Serena Hu</a>
+    <div class="nav-links">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </nav>
+
+  <div class="cs-hero">
+    <a href="../index.html#work" class="cs-back">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 15.75L3 12m0 0l3.75-3.75M3 12h18" />
+      </svg>
+      Back to all work
+    </a>
+    <h1>Caffeine Tracker</h1>
+    <div class="cs-meta">
+      <div class="cs-meta-item">Role <span>UI/UX Designer & Developer</span></div>
+      <div class="cs-meta-item">Team <span>Team J (4 members)</span></div>
+      <div class="cs-meta-item">Duration <span>Spring 2025</span></div>
+      <div class="cs-meta-item">Tools <span>Android Studio, Java, Figma</span></div>
+    </div>
+    <p class="cs-intro">
+      A mobile app that helps users log, visualize, and manage their daily caffeine intake 
+      with personalized limits based on FDA guidelines. Built in Android Studio 
+      using Agile sprint methodology, from design prototype through full implementation.
+    </p>
+  </div>
+
+  <div class="cs-hero-image">
+    <figure class="phone-gallery hero-gallery">
+      <img src="images/caffeine-weekly.png" alt="Weekly caffeine intake dashboard">
+      <img src="images/caffeine-drinks.png" alt="Drink selection screen">
+      <img src="images/caffeine-containers.png" alt="My Containers screen">
+    </figure>
+  </div>
+
+  <div class="cs-section">
+    <h2>The Problem</h2>
+    <p>
+      Caffeine is the most widely consumed stimulant in the world, and college students 
+      are among its heaviest users. But most people have no idea how much they're actually 
+      consuming day to day — or how close they are to the FDA's recommended 400mg daily limit. 
+      Existing tracking solutions tend to be either overly clinical or too generic to account 
+      for the way people actually drink coffee: with specific containers, customizations, 
+      and habits that vary widely from person to person.
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>How might we</strong> help users understand and manage their caffeine 
+        consumption through a personalized, visually intuitive mobile experience?
+      </p>
+    </div>
+
+    <h2>Key Features</h2>
+    <p>
+      We identified three categories of data the app would need to process, 
+      which shaped the core feature set: drink intake, user health stats, and personalization.
+    </p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-num">01</div>
+        <h4>Smart Drink Logging</h4>
+        <p>Select from a searchable drink library or add custom drinks. Each entry captures the container, 
+        amount consumed (via slider), customizations (extra shot, decaf, cream-based), and whether it was 
+        consumed on an empty stomach.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">02</div>
+        <h4>Multi-View Data Visualization</h4>
+        <p>Four swipeable graph types: daily intake with limit indicator, weekly consumption patterns, 
+        monthly trends, and a source breakdown donut chart. All with a color-coded progress bar 
+        showing proximity to your daily limit.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">03</div>
+        <h4>Personalized Limits & Alerts</h4>
+        <p>Set custom daily/weekly caffeine goals, with defaults based on FDA recommendations. 
+        Proactive alerts trigger when approaching your limit — green for safe, amber for caution, 
+        red for over-limit.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">04</div>
+        <h4>Container Management</h4>
+        <p>Save your own cups and containers with photos and capacity (ml). When logging a drink, 
+        just select your container and the slider handles the caffeine math — no mental arithmetic needed.</p>
+      </div>
+    </div>
+
+    <h2>Design Process</h2>
+    <h3>Prototyping in Figma</h3>
+    <p>
+      We began with a comprehensive Figma prototype covering every screen and interaction flow: 
+      login/signup, main dashboard, drink selection and details, container management, profile settings, 
+      and the limit-setting fragment. The prototype established a warm brown and cream color palette 
+      (#6F4E37 primary, #F8F1D7 accent) — designed to feel approachable and coffee-themed without 
+      being distracting. We annotated every screen with interaction notes and navigation flows to 
+      serve as the development blueprint.
+    </p>
+
+    <figure class="cs-image">
+      <div class="figma-embed">
+        <iframe style="border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 10px;" width="100%" height="500" src="https://embed.figma.com/design/NQqfNMAbnhxmxyUiXfWwx9/Caffeine-Tracker?node-id=0-1&embed-host=share" allowfullscreen></iframe>
+      </div>
+      <figcaption>Figma prototype — complete screen map with annotated navigation flows</figcaption>
+    </figure>
+
+    <h3>Key Design Decisions</h3>
+    <p>
+      <strong>The amount slider</strong> was a deliberate choice over a numeric input field. Users 
+      rarely know exactly how many milliliters they drank — but they can easily approximate 
+      "about three-quarters of my cup." The slider, combined with saved containers, makes 
+      logging feel natural rather than clinical.
+    </p>
+    <p>
+      <strong>The color-coded progress system</strong> uses consistent visual language across every view: 
+      green when you're safely under your limit, amber as a gentle nudge when approaching it, 
+      and red when you've exceeded it. The daily alert dialog appears proactively on login 
+      when you're getting close, so users don't have to actively check.
+    </p>
+    <p>
+      <strong>Error prevention</strong> was woven throughout — the profile screen validates 
+      unrealistic measurements (like "100 ft tall"), the drink detail screen uses fragments 
+      for date pickers to prevent bad input, and the "empty stomach" toggle captures context 
+      that affects how caffeine impacts the body.
+    </p>
+
+    <h2>Implementation</h2>
+    <p>
+      We built the app in Java using Android Studio, following Agile methodology with structured 
+      sprints, a project board, and weekly standups. Sprint 1 focused on the caffeine logging 
+      system and smart reminders. Sprint 2 tackled data visualization, profile personalization, 
+      and cross-component integration.
+    </p>
+
+    <div class="tech-tags">
+      <span class="tech-tag">Java</span>
+      <span class="tech-tag">Android Studio</span>
+      <span class="tech-tag">Fragments</span>
+      <span class="tech-tag">RecyclerView</span>
+      <span class="tech-tag">Custom Views</span>
+      <span class="tech-tag">SharedPreferences</span>
+      <span class="tech-tag">Material Design</span>
+      <span class="tech-tag">Figma</span>
+    </div>
+
+    <p>
+      The final codebase spans 29 Java classes and ~3,400 lines of code across activities, 
+      fragments, adapters, custom views, and data models. Notable technical components include 
+      a custom <code>CaffeineGraphView</code> for rendering interactive charts, a 
+      <code>CircularProgressView</code> for the animated limit indicator, and a modular 
+      container storage system with full CRUD operations.
+    </p>
+
+    <figure class="phone-gallery">
+      <img src="images/caffeine-limits.png" alt="Set Limit screen with cutoff time and daily/weekly limits">
+      <img src="images/caffeine-profile.png" alt="Profile settings screen">
+      <figcaption>Implemented screens: Set Limit with caffeine cutoff time & notification preferences, and Profile settings with health-aware inputs</figcaption>
+    </figure>
+
+    <h2>Outcome & Reflection</h2>
+    <p>
+      The Caffeine Tracker was completed across two Agile sprints for JHU's User Interface 
+      and Mobile Applications course. The app features a fully functional drink logging system, 
+      four data visualization types, personalized limit alerts based on FDA guidelines, custom 
+      container management, and user profiles with health-aware dosage calculations.
+    </p>
+    <p>
+      The project taught me how design prototyping and implementation inform each other. 
+      Several Figma interactions needed to be rethought when we hit Android's constraint 
+      system — like the amount slider behaving differently on various screen sizes, or 
+      the date picker needing to be a dialog fragment rather than an inline component. 
+      Working within Scrum also reinforced the value of scoping features tightly: 
+      our Sprint 1 focus on just logging and alerts meant we had a working core 
+      to build visualizations on top of, rather than half-finishing everything at once.
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>Key learning:</strong> Good UX starts with understanding mental models. 
+        People don't think about caffeine in precise milligrams — they think in 
+        "about half my Starbucks cup." Building the container system and amount slider 
+        around that framing made the app feel intuitive in a way that a simple 
+        numeric input never could.
+      </p>
+    </div>
+  </div>
+
+  <div class="cs-next">
+    <p>Next project</p>
+    <a href="squirrel.html">JHU Squirrel &rarr;</a>
+  </div>
+
+  <footer>
+    <p>Designed & built by Serena Hu &middot; 2026</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JHU Squirrel — Serena Hu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #FAF7F2; --bg-subtle: #F3EDE4; --text: #2A2A2A; --text-light: #6B6560;
+      --accent: #C4705A; --accent-hover: #A85A46;
+      --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Karla', 'Helvetica Neue', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.6; font-weight: 400; -webkit-font-smoothing: antialiased; }
+    body::after { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); z-index: 9999; }
+    a { color: inherit; text-decoration: none; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 3rem; background: rgba(250, 247, 242, 0.9); backdrop-filter: blur(12px); z-index: 100; }
+    .nav-logo { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-light); transition: color 0.25s ease; }
+    .nav-links a:hover { color: var(--text); }
+
+    .cs-hero { padding: 10rem 3rem 4rem; max-width: 900px; margin: 0 auto; }
+    .cs-back { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-light); margin-bottom: 2.5rem; transition: color 0.25s ease, gap 0.3s ease; }
+    .cs-back:hover { color: var(--accent); gap: 0.6rem; }
+    .cs-hero h1 { font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 3.8rem); font-weight: 400; line-height: 1.15; margin-bottom: 1.25rem; }
+    .cs-meta { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .cs-meta-item { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cs-meta-item span { display: block; font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 0.9rem; color: var(--text-light); margin-top: 0.25rem; }
+    .cs-intro { font-size: 1.15rem; line-height: 1.8; color: var(--text-light); max-width: 680px; }
+
+    .cs-hero-image { max-width: 1100px; margin: 3rem auto; padding: 0 3rem; }
+    .cs-hero-image img { width: 100%; border-radius: 12px; box-shadow: 0 8px 30px rgba(42,42,42,0.1); }
+
+    .cs-section { max-width: 900px; margin: 0 auto; padding: 3rem 3rem; }
+    .cs-section h2 { font-family: var(--serif); font-size: 2rem; font-weight: 400; margin-bottom: 1.25rem; padding-top: 2rem; border-top: 1px solid rgba(42,42,42,0.08); }
+    .cs-section h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .cs-section p { font-size: 1rem; line-height: 1.85; color: var(--text-light); margin-bottom: 1.25rem; }
+    .cs-section .highlight-box { background: rgba(196,112,90,0.06); border-left: 3px solid var(--accent); padding: 1.5rem 2rem; border-radius: 0 8px 8px 0; margin: 2rem 0; }
+    .cs-section .highlight-box p { color: var(--text); margin-bottom: 0; font-size: 1.05rem; }
+
+    .cs-image { margin: 2.5rem 0; }
+    .cs-image img { width: 100%; border-radius: 10px; box-shadow: 0 6px 24px rgba(42,42,42,0.08); }
+    .cs-image figcaption { text-align: center; font-size: 0.8rem; color: var(--text-light); margin-top: 0.75rem; }
+
+    .screenshot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 2rem 0; }
+    .screenshot-pair img { width: 100%; border-radius: 10px; box-shadow: 0 6px 24px rgba(42,42,42,0.08); }
+
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
+    .tech-tag { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); background: rgba(196,112,90,0.08); padding: 0.35rem 0.8rem; border-radius: 50px; }
+
+    .milestone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 2rem 0; }
+    .milestone-card { background: #fff; border-radius: 10px; padding: 1.75rem; border: 1px solid rgba(42,42,42,0.06); }
+    .milestone-card .milestone-num { font-family: var(--serif); font-size: 1.6rem; color: var(--accent); opacity: 0.5; margin-bottom: 0.4rem; }
+    .milestone-card h4 { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; margin-bottom: 0.5rem; }
+    .milestone-card p { font-size: 0.88rem; line-height: 1.6; color: var(--text-light); margin-bottom: 0; }
+
+    .cs-next { max-width: 900px; margin: 0 auto; padding: 4rem 3rem; text-align: center; border-top: 1px solid rgba(42,42,42,0.08); }
+    .cs-next p { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.5rem; }
+    .cs-next a { font-family: var(--serif); font-size: 1.8rem; color: var(--accent); transition: opacity 0.25s ease; }
+    .cs-next a:hover { opacity: 0.7; }
+    footer { padding: 2.5rem 3rem; text-align: center; font-size: 0.8rem; color: var(--text-light); }
+
+    @media (max-width: 900px) {
+      nav { padding: 1.25rem 1.5rem; }
+      .cs-hero, .cs-section, .cs-next { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .cs-hero-image { padding: 0 1.5rem; }
+      .milestone-grid, .screenshot-pair { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="../index.html" class="nav-logo">Serena Hu</a>
+    <div class="nav-links">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </div>
+  </nav>
+
+  <div class="cs-hero">
+    <a href="../index.html#work" class="cs-back">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 15.75L3 12m0 0l3.75-3.75M3 12h18" />
+      </svg>
+      Back to all work
+    </a>
+    <h1>JHU Squirrel</h1>
+    <div class="cs-meta">
+      <div class="cs-meta-item">Role <span>Developer & Sound Designer</span></div>
+      <div class="cs-meta-item">Team <span>3 members</span></div>
+      <div class="cs-meta-item">Duration <span>Fall 2024 (4 months)</span></div>
+      <div class="cs-meta-item">Tools <span>JMonkeyEngine, Java, Blender</span></div>
+    </div>
+    <p class="cs-intro">
+      A 3D campus platformer where you play as a squirrel navigating the Johns Hopkins 
+      Homewood campus. Built in JMonkeyEngine over four iterative deliverables, 
+      featuring physics-based Flappy Bird movement, textured 3D models, dynamic audio, 
+      and six distinct post-processing effects.
+    </p>
+  </div>
+
+  <div class="cs-hero-image">
+    <img src="https://github.com/user-attachments/assets/a8c923d3-bbb5-4015-8cb7-770723fbcfc5" alt="JHU Squirrel gameplay showing the campus environment with trees, buildings, and the squirrel character">
+  </div>
+
+  <div class="cs-section">
+    <h2>The Concept</h2>
+    <p>
+      You embody a squirrel on the Johns Hopkins campus — but with a twist: the squirrel 
+      is the resurrected form of an alumnus who graduated over a decade ago. Your mission 
+      is to navigate a dense forest of towering trees, collecting acorns scattered among 
+      the high branches using quick bursts of velocity in any direction, all while battling 
+      the constant pull of gravity.
+    </p>
+    <p>
+      The movement draws from Flappy Bird's core mechanic — each key press gives a 
+      short, controlled burst of velocity rather than continuous movement. Combined with 
+      gravity, this creates a challenging skill-based gameplay loop where timing and 
+      coordination are everything. The visual style takes inspiration from games like 
+      Persona 5 Royal's semi-realism and Dave the Diver's environmental audio design.
+    </p>
+
+    <h2>My Contributions</h2>
+    <p>
+      I implemented the <strong>initial scene graph structure</strong> (organizing squirrel, trees, 
+      buildings, and quad into a hierarchical campus node), <strong>environment textures</strong> for 
+      trees and ground, and the full <strong>audio system</strong> — including ambient nature sounds, 
+      positional squirrel chirping that triggers when idle, an acorn collection sound effect, 
+      and a church bell loop that plays every 60 seconds with distance-based volume attenuation 
+      to mimic the Gilman Hall bell. I also maintained the project README.
+    </p>
+
+    <div class="tech-tags">
+      <span class="tech-tag">Java</span>
+      <span class="tech-tag">JMonkeyEngine 3.5</span>
+      <span class="tech-tag">Blender</span>
+      <span class="tech-tag">jBullet Physics</span>
+      <span class="tech-tag">Post-Processing</span>
+      <span class="tech-tag">3D Audio</span>
+      <span class="tech-tag">Scene Graphs</span>
+    </div>
+
+    <h2>Development Timeline</h2>
+    <p>
+      The game was built across four deliverables, each adding a layer of complexity 
+      to the previous one — from basic geometry to a fully playable prototype.
+    </p>
+
+    <div class="milestone-grid">
+      <div class="milestone-card">
+        <div class="milestone-num">D1</div>
+        <h4>Scene Setup & Controls</h4>
+        <p>Hierarchical scene graph with placeholder geometry (brown box squirrel, green box trees). WASD + Space/Shift movement. Input handling via SquirrelControl class extending AbstractControl.</p>
+      </div>
+      <div class="milestone-card">
+        <div class="milestone-num">D2</div>
+        <h4>Models, Textures & Physics</h4>
+        <p>Replaced placeholders with textured 3D models loaded via assetManager. Added lighting (ambient + directional), tree collision system, and gravity. Introduced flying and climbing squirrel modes.</p>
+      </div>
+      <div class="milestone-card">
+        <div class="milestone-num">D3</div>
+        <h4>Audio, Effects & Playability</h4>
+        <p>Full sound system (ambient, positional, UI). Six post-processing effects: particles, shadows, ambient occlusion, fog, skybox, and volumetric lighting. Acorn collection and win state.</p>
+      </div>
+      <div class="milestone-card">
+        <div class="milestone-num">D4</div>
+        <h4>Polish & Game Mechanics</h4>
+        <p>Flappy Bird velocity burst movement. Ground clamping to prevent falling through terrain. Restart confirmation system with timeout. Timer-based game over. Animation fixes and scene enrichment with campus buildings.</p>
+      </div>
+    </div>
+
+    <h2>Technical Highlights</h2>
+
+    <h3>Physics-Based Movement</h3>
+    <p>
+      The core mechanic uses jBullet physics with a custom gravity model. Each directional 
+      key press applies a velocity burst through <code>squirrelPhysics.setLinearVelocity()</code> 
+      rather than translating position directly — so the squirrel's trajectory is always 
+      governed by real physics. Gravity pulls at a constant -3.15 on the Y-axis, and 
+      ground clamping prevents falling below the terrain plane while preserving horizontal momentum.
+    </p>
+
+    <h3>Dynamic Audio System</h3>
+    <p>
+      The audio system layers three types of sound. <strong>Ambient audio</strong> (wind and nature) 
+      plays globally on loop. <strong>Positional audio</strong> uses the squirrel's world translation 
+      to place chirping sounds at the character's location, triggered after 5 seconds of idling. 
+      The church bell uses distance-based volume attenuation — 
+      <code>volume = max(0, 1 - (distance / maxDistance))</code> — 
+      so it fades naturally as you move across the campus. <strong>UI sounds</strong> trigger on 
+      button clicks and acorn collection.
+    </p>
+
+    <figure class="cs-image">
+      <img src="https://github.com/user-attachments/assets/ee9e4303-444c-433f-b6a7-1f67433498ec" alt="Fog and volumetric lighting effects in the game environment">
+      <figcaption>Fog and volumetric light beams creating atmospheric depth</figcaption>
+    </figure>
+
+    <h3>Post-Processing Pipeline</h3>
+    <p>
+      Six distinct effects run through a single FilterPostProcessor: dynamic shadows via 
+      DirectionalLightShadowFilter, screen-space ambient occlusion (SSAO) for depth around 
+      tree trunks, distance-based fog for atmosphere and added difficulty, a skybox for 
+      outdoor realism, particle debris on game start, and volumetric light scattering that 
+      creates light beams passing through the fog from the sun's position.
+    </p>
+
+    <div class="screenshot-pair">
+      <figure class="cs-image">
+        <img src="https://github.com/user-attachments/assets/8ed440ad-39b2-43b1-861e-c0a5a5de8061" alt="Skybox environment">
+        <figcaption>Skybox with outdoor environment</figcaption>
+      </figure>
+      <figure class="cs-image">
+        <img src="https://github.com/user-attachments/assets/be812801-56ca-4f98-9b45-4e47c14e7c57" alt="Volumetric lighting">
+        <figcaption>Volumetric light beams through fog</figcaption>
+      </figure>
+    </div>
+
+    <h3>Squirrel Animation State Machine</h3>
+    <p>
+      The animation system manages transitions between idle, jumping, and flying states. 
+      When stationary for 8 seconds, a random idle animation plays from a set of five. 
+      Pressing Space interrupts any current animation, triggers Jump.Begin, then transitions 
+      to Jump.Fly while airborne, and plays Jump.End on landing. Camera shake (random offset 
+      applied over a duration) fires on each jump for tactile feedback.
+    </p>
+
+    <figure class="cs-image">
+      <img src="https://github.com/user-attachments/assets/1d33fd65-090d-4016-8a04-2e11a544f2f9" alt="Gameplay showing acorn collection and HUD">
+      <figcaption>Gameplay with acorn counter, timer, and the squirrel mid-flight</figcaption>
+    </figure>
+
+    <h2>Outcome & Reflection</h2>
+    <p>
+      JHU Squirrel was completed over a four-month development cycle for JHU's Computer 
+      Graphics and 3D Game Programming course. The final build was tested by 3 instructors 
+      and 10+ peers, with feedback sessions informing each deliverable's improvements. 
+      The game features a fully playable loop with acorn collection objectives, a timer-based 
+      challenge, restart mechanics, and a win state.
+    </p>
+    <p>
+      This was my first experience building a 3D game from scratch, and it taught me how 
+      much of game feel comes from the non-visual layers — the audio system and camera 
+      shake ended up contributing more to the sense of immersion than the visual effects alone. 
+      Working in a scene graph architecture also gave me a much deeper understanding of 
+      hierarchical spatial relationships, which has been surprisingly useful in UI work since.
+    </p>
+
+    <div class="highlight-box">
+      <p>
+        <strong>Key learning:</strong> What makes a game feel alive often isn't what you can see. 
+        Distance-based audio attenuation, camera shake on jump, and ground clamping physics 
+        — none of these are visible, but they contributed more to immersion than the 
+        post-processing effects did.
+      </p>
+    </div>
+  </div>
+
+  <div class="cs-next">
+    <p>Back to</p>
+    <a href="../index.html#work">All Projects &rarr;</a>
+  </div>
+
+  <footer>
+    <p>Designed & built by Serena Hu &middot; 2026</p>
+  </footer>
+
+</body>
+</html>
